@@ -1,0 +1,841 @@
+/**
+ * CATALYST - Web/Marketing Styles
+ *
+ * Styles specific to the public website and marketing pages.
+ * This file is ONLY imported by the (web) layout.
+ *
+ * WHY THIS FILE EXISTS:
+ * - Marketing pages need "loud" visual effects not suited for app UI
+ * - Keeps globals.css clean for core design tokens
+ * - Can be safely removed if building an app-only project
+ *
+ * IMPORTED BY: app/(web)/layout.tsx
+ * SAFE TO DELETE: Yes — if building an app without a marketing site
+ *
+ * NOTE: @apply requires Tailwind context. This file is processed after
+ * globals.css imports Tailwind, so @apply works at build time.
+ */
+
+/* =============================================================================
+   LAYOUT SYSTEM
+   CSS variables for centralized layout control.
+   These are core styles needed by the WebShell - keep when building any web surface.
+   ============================================================================= */
+
+:root {
+  --web-content-width: 80rem;
+  --web-content-padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --web-content-padding: 1.5rem;
+  }
+}
+
+/* Shell layout */
+.web-shell {
+  /* Header needs relative positioning for mobile menu */
+  & .layout-header {
+    position: relative;
+    padding-inline: var(--web-content-padding);
+  }
+}
+
+/* Desktop navigation links (exclude the Docs button which has its own styling) */
+.web-shell [data-slot="header-nav"] > a:not([class*="bg-primary"]) {
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+  transition: color 0.15s;
+}
+
+.web-shell [data-slot="header-nav"] > a:not([class*="bg-primary"]):hover {
+  color: var(--color-foreground);
+}
+
+/* =============================================================================
+   MOBILE NAVIGATION
+   Full-screen panel with header and nav links.
+   These are core styles needed by the WebShell - keep when building any web surface.
+   ============================================================================= */
+
+/* Dark backdrop overlay */
+.web-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / 0.5);
+  animation: web-backdrop-fade-in 0.2s ease-out;
+}
+
+@keyframes web-backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile panel - contains header + menu, scrolls as one unit */
+.web-mobile-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--color-background);
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  animation: web-panel-slide-down 0.2s ease-out;
+}
+
+@keyframes web-panel-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile header - matches desktop header height */
+.web-mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+  padding-inline: var(--web-content-padding);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.web-mobile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Mobile menu nav section */
+.web-mobile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem var(--web-content-padding);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.web-mobile-menu a,
+.web-mobile-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.web-mobile-menu a:hover,
+.web-mobile-menu button:hover {
+  background: var(--color-muted);
+  color: var(--color-foreground);
+}
+
+/* Primary action button in mobile menu (higher specificity to override base styles) */
+.web-mobile-menu .web-mobile-menu-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  margin-top: 0.5rem;
+}
+
+.web-mobile-menu .web-mobile-menu-primary:hover {
+  background: oklch(from var(--color-primary) l c h / 0.9);
+  color: var(--color-primary-foreground);
+}
+
+.web-mobile-menu-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 0.5rem 0;
+}
+
+/* =============================================================================
+   =============================================================================
+   
+   LANDING PAGE STYLES
+   
+   Everything below this line is specific to the Catalyst marketing landing page.
+   When building your own project, you can safely DELETE everything from here
+   to the end of the file and start fresh with your own marketing styles.
+   
+   =============================================================================
+   ============================================================================= */
+
+/* =============================================================================
+   HERO BACKGROUNDS
+   Gradient and glow effects for hero sections.
+   ============================================================================= */
+
+.hero-gradient {
+  background: radial-gradient(
+    ellipse at top,
+    oklch(from var(--color-primary) l c h / 0.15) 0%,
+    transparent 50%
+  );
+}
+
+.hero-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 500px;
+  width: 1000px;
+  background: oklch(from var(--color-primary) l c h / 0.1);
+  filter: blur(100px);
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* =============================================================================
+   BENTO GRID
+   Card layouts for value propositions and feature grids.
+   ============================================================================= */
+
+.bento-card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.bento-card:hover {
+  border-color: oklch(from var(--color-primary) l c h / 0.5);
+}
+
+.bento-card-icon {
+  position: absolute;
+  opacity: 0.2;
+  transition: opacity 0.3s;
+}
+
+.bento-card:hover .bento-card-icon {
+  opacity: 0.3;
+}
+
+/* =============================================================================
+   TOGGLE SWITCH
+   Custom toggle for Chaos/Order style comparisons.
+   ============================================================================= */
+
+.toggle-track {
+  background: var(--color-muted);
+  padding: 0.25rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  position: relative;
+  cursor: pointer;
+  box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  border-radius: 9999px;
+  background: var(--color-background);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  transition: all 0.5s;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); /* spring effect */
+}
+
+.toggle-option {
+  position: relative;
+  z-index: 10;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  transition: color 0.15s;
+}
+
+/* =============================================================================
+   PIPELINE / TIMELINE
+   Step indicators and connecting lines for "How It Works" sections.
+   ============================================================================= */
+
+.pipeline-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0.25rem;
+  background: var(--color-border);
+  transform: translateY(-50%);
+}
+
+.pipeline-step {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background: var(--color-background);
+  border: 2px solid oklch(from var(--color-muted-foreground) l c h / 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--color-muted-foreground);
+  transition: all 0.3s;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.pipeline-step:hover,
+.group:hover .pipeline-step {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+/* =============================================================================
+   TERMINAL PREVIEW
+   Fake terminal windows for CLI demos.
+   ============================================================================= */
+
+.terminal-window {
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: oklch(from var(--color-card) l c h / 0.5);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: oklch(from var(--color-muted) l c h / 0.5);
+  padding: 0.75rem 1rem;
+}
+
+.terminal-dot {
+  height: 0.75rem;
+  width: 0.75rem;
+  border-radius: 9999px;
+}
+
+.terminal-dot-red {
+  background: oklch(0.637 0.237 25.331 / 0.8); /* red-500 */
+}
+
+.terminal-dot-yellow {
+  background: oklch(0.795 0.184 86.047 / 0.8); /* yellow-500 */
+}
+
+.terminal-dot-green {
+  background: oklch(0.723 0.219 149.579 / 0.8); /* green-500 */
+}
+
+.terminal-body {
+  padding: 1.5rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+@media (min-width: 640px) {
+  .terminal-body {
+    font-size: 1rem;
+  }
+}
+
+/* =============================================================================
+   SOCIAL PROOF
+   Logo ticker and trust badges.
+   ============================================================================= */
+
+.logo-ticker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0.7;
+  filter: grayscale(1);
+  transition: all 0.5s;
+}
+
+@media (min-width: 640px) {
+  .logo-ticker {
+    gap: 4rem;
+  }
+}
+
+.logo-ticker:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+/* =============================================================================
+   CARD EFFECTS
+   Hover effects and depth for marketing cards.
+   ============================================================================= */
+
+.card-hover-lift {
+  transition: all 0.3s;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: linear-gradient(
+    135deg,
+    oklch(from var(--color-primary) l c h / 0.2),
+    oklch(from var(--color-secondary) l c h / 0.2)
+  );
+  z-index: -1;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* =============================================================================
+   LANDING PAGE ANIMATIONS
+   Custom animations for the landing page sections.
+   ============================================================================= */
+
+/* Progress bar grow animation for delivery loop */
+@keyframes grow {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Subtle floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* =============================================================================
+   HERO SECTION
+   World-class hero with vibrant gradients and smooth animations.
+   ============================================================================= */
+
+/* Base background gradient - extends to blend with content */
+.hero-bg {
+  background: linear-gradient(
+    180deg,
+    oklch(from var(--color-primary) calc(l + 0.35) calc(c * 0.3) h / 0.3) 0%,
+    oklch(from var(--color-primary) calc(l + 0.4) calc(c * 0.2) h / 0.15) 40%,
+    var(--color-background) 100%
+  );
+}
+
+:root.dark .hero-bg {
+  background: linear-gradient(
+    180deg,
+    oklch(from var(--color-primary) calc(l - 0.3) calc(c * 0.5) h / 0.25) 0%,
+    oklch(from var(--color-primary) calc(l - 0.35) calc(c * 0.3) h / 0.1) 40%,
+    var(--color-background) 100%
+  );
+}
+
+/* Floating orb animations */
+@keyframes hero-orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.05); }
+  50% { transform: translate(-20px, 30px) scale(0.95); }
+  75% { transform: translate(-30px, -10px) scale(1.02); }
+}
+
+@keyframes hero-orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 20px) scale(1.08); }
+  66% { transform: translate(20px, -30px) scale(0.97); }
+}
+
+@keyframes hero-orb-float-3 {
+  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+  50% { transform: translateX(-50%) translateY(-20px) scale(1.05); }
+}
+
+@keyframes hero-orb-float-4 {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.15; }
+  50% { transform: translateY(-30px) scale(1.1); opacity: 0.25; }
+}
+
+.hero-orb-1 {
+  animation: hero-orb-float-1 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-orb-2 {
+  animation: hero-orb-float-2 25s ease-in-out infinite;
+  animation-delay: -5s;
+  will-change: transform;
+}
+
+.hero-orb-3 {
+  animation: hero-orb-float-3 15s ease-in-out infinite;
+  animation-delay: -3s;
+  will-change: transform;
+}
+
+.hero-orb-4 {
+  animation: hero-orb-float-4 18s ease-in-out infinite;
+  animation-delay: -8s;
+  will-change: transform;
+}
+
+/* =============================================================================
+   ENTRANCE ANIMATIONS
+   CSS-only entrance animations for better LCP (no JS required).
+   ============================================================================= */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  opacity: 0; /* Start invisible */
+  animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Helper delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Gradient text shimmer effect */
+.hero-gradient-text {
+  background-size: 200% auto;
+  animation: hero-gradient-shimmer 4s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes hero-gradient-shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* Hero badge glow effect */
+.hero-badge {
+  position: relative;
+}
+
+.hero-badge::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    oklch(from var(--color-primary) l c h / 0.3),
+    oklch(from var(--color-primary) calc(l + 0.1) c h / 0.1),
+    oklch(from var(--color-primary) l c h / 0.3)
+  );
+  background-size: 200% 100%;
+  animation: hero-badge-glow 3s ease-in-out infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.hero-badge:hover::before {
+  opacity: 1;
+}
+
+@keyframes hero-badge-glow {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 0%; }
+}
+
+/* CTA button background animation */
+.hero-btn-primary {
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-btn-primary:hover {
+  background-position: 0% 0;
+}
+
+/* Secondary button with gradient border and text on hover */
+.hero-btn-secondary {
+  position: relative;
+  background: var(--color-background);
+  transition: background-position 0.5s ease;
+  border: 2px solid transparent !important;
+  /* Combined gradient: colorful on left half, muted on right half */
+  background-image: 
+    linear-gradient(var(--color-background), var(--color-background)),
+    linear-gradient(90deg, #7c3aed 0%, #0ea5e9 25%, oklch(from var(--color-primary) l c h / 0.3) 50%, oklch(from var(--color-primary) l c h / 0.3) 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 200% 100%;
+  background-position: 0 0, 100% 0;
+}
+
+.hero-btn-secondary:hover {
+  background-position: 0 0, 0% 0;
+}
+
+/* Gradient text on hover */
+.hero-btn-secondary .btn-text {
+  background: linear-gradient(90deg, #7c3aed, #0ea5e9);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: color 0.3s ease;
+}
+
+.hero-btn-secondary:hover .btn-text {
+  color: transparent;
+}
+
+/* Arrow turns purple on hover */
+.hero-btn-secondary:hover svg {
+  color: #7c3aed;
+}
+
+@keyframes hero-btn-pulse-anim {
+  0% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+  100% { background-position: 100% 0; }
+}
+
+.hero-btn-pulse {
+  animation: hero-btn-pulse-anim 1.2s ease-in-out;
+}
+
+/* Auto-trigger pulse animation for secondary button */
+.hero-btn-secondary-pulse {
+  animation: hero-btn-secondary-pulse-anim 1.2s ease-in-out;
+}
+
+@keyframes hero-btn-secondary-pulse-anim {
+  0% { background-position: 0 0, 100% 0; }
+  50% { background-position: 0 0, 0% 0; }
+  100% { background-position: 0 0, 100% 0; }
+}
+
+.hero-btn-secondary-pulse .btn-text {
+  animation: hero-btn-text-pulse 1.2s ease-in-out;
+}
+
+@keyframes hero-btn-text-pulse {
+  0%, 100% { color: inherit; }
+  50% { color: transparent; }
+}
+
+.hero-btn-secondary-pulse svg {
+  animation: hero-btn-icon-pulse 1.2s ease-in-out;
+}
+
+@keyframes hero-btn-icon-pulse {
+  0%, 100% { 
+    color: inherit;
+    opacity: 0.6;
+    transform: translateX(0);
+  }
+  50% { 
+    color: #7c3aed;
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
+
+/* Scroll indicator arrow - subtle idle animation */
+.hero-scroll-arrow {
+  animation: hero-scroll-idle 3s ease-in-out infinite;
+  transition: color 0.5s ease, opacity 0.5s ease;
+}
+
+@keyframes hero-scroll-idle {
+  0%, 100% { 
+    transform: translateY(0); 
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translateY(3px); 
+    opacity: 0.4;
+  }
+}
+
+/* Scroll indicator - triggered bounce */
+/* Applies via JS cycle OR via hover on the parent button */
+.hero-scroll-bounce .hero-scroll-arrow,
+.hero-scroll-btn:hover .hero-scroll-arrow {
+  animation: hero-scroll-bounce-anim 1s ease-out;
+  color: var(--color-muted-foreground);
+  opacity: 1;
+}
+
+@keyframes hero-scroll-bounce-anim {
+  0% { 
+    transform: translateY(0);
+  }
+  25% { 
+    transform: translateY(4px);
+  }
+  50% { 
+    transform: translateY(0);
+  }
+  75% { 
+    transform: translateY(2px);
+  }
+  100% { 
+    transform: translateY(0);
+  }
+}
+
+/* =============================================================================
+   FLOATING ANIMATIONS
+   Gentle floating effects for cards and visuals.
+   ============================================================================= */
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* Float animation without rotation - for badges */
+@keyframes float-badge {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-badge {
+  animation: float-badge 4s ease-in-out infinite;
+}
+
+/* Cursor blink animation for AGENTS.md visual */
+@keyframes cursor-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* =============================================================================
+   WAVE SEPARATOR
+   Animated wave effect for section transitions.
+   ============================================================================= */
+
+.waves-container {
+  position: relative;
+  width: 100%;
+  height: 4rem;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.waves-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  bottom: 0;
+  left: 0;
+  min-width: 50rem;
+}
+
+.waves-parallax > use {
+  animation: wave-move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  will-change: transform;
+}
+
+.waves-parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.waves-parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+.waves-parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+
+@keyframes wave-move-forever {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
